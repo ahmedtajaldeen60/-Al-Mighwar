@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المغوار | متجر إلكتروني للمنتجات المختارة</title>
+<meta name="description" content="المغوار: منتجات مختارة بجودة عالية وتجربة شراء سهلة وموثوقة من الطلب وحتى الاستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* ====== غيّر ألوان الموقع من هنا فقط (حسب لوجو المغوار) ====== */
+:root{
+  --primary:#C2410C;      /* اللون الأساسي (أزرار وتمييز) */
+  --primary-dark:#9A3412;
+  --secondary:#0F1E2E;    /* اللون الثانوي (خلفيات داكنة) */
+  --secondary-2:#18304A;
+  --accent:#E8B04A;       /* اللون المكمل */
+  --bg:#FAF7F2;
+  --ink:#1B2430;
+  --muted:#667085;
+}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Cairo',sans-serif;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:.6rem;font-weight:700;transition:.2s;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.card{background:#fff;border:1px solid #eadfce;border-radius:.9rem}
+.sec-title{font-size:1.9rem;font-weight:900}
+.bar{width:56px;height:4px;background:var(--primary);border-radius:4px;margin:.8rem auto 0}
+.hero{background:radial-gradient(circle at 25% 40%,var(--secondary-2),var(--secondary) 65%)}
+.nav a.active{color:var(--accent)}
+.work{transition:.25s}
+.work.hide{display:none}
+.chip{padding:.35rem 1.1rem;border-radius:99px;border:1px solid #e0d4c0;font-weight:600;font-size:.9rem;cursor:pointer;background:#fff}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.compass{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.compass{animation:none}html{scroll-behavior:auto}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header class="fixed top-0 inset-x-0 z-50" style="background:rgba(15,30,46,.96);backdrop-filter:blur(8px)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 text-white font-black text-xl">
+      <img src="logo.png" alt="شعار المغوار" class="h-10 w-auto" onerror="this.style.display='none'">
+      <span>المغوار</span>
+    </a>
+    <nav class="nav hidden md:flex gap-6 text-sm text-white/85 font-semibold">
+      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a>
+      <a href="#stats">إنجازاتنا</a><a href="#works">منتجاتنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل معنا</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary hidden md:inline-flex text-sm !py-2">تواصل معنا</a>
+    <button id="menuBtn" class="md:hidden text-white text-2xl" aria-label="القائمة">☰</button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 text-white/90 font-semibold flex-col gap-3">
+    <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a>
+    <a href="#stats">إنجازاتنا</a><a href="#works">منتجاتنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- البانر الرئيسي -->
+<section id="home" class="hero text-white pt-28 pb-16">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block text-xs px-3 py-1 rounded-full border border-white/25 text-[var(--accent)] mb-5">متجر إلكتروني موثوق</span>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">المغوار<br><span style="color:var(--accent)">منتجات مختارة</span> بجودة عالية</h1>
+      <p class="text-white/75 leading-8 mb-8 max-w-md">تجربة شراء سهلة وموثوقة من الطلب وحتى الاستلام.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://wa.me/249127238420" target="_blank" rel="noopener" class="btn btn-primary">اطلب عبر واتساب</a>
+        <a href="#services" class="btn btn-ghost">استكشف خدماتنا</a>
+      </div>
+    </div>
+    <div class="flex justify-center">
+      <svg class="compass w-64 h-64 md:w-80 md:h-80" viewBox="0 0 200 200" fill="none" stroke="#E8B04A" stroke-width="1.2">
+        <circle cx="100" cy="100" r="92" opacity=".5"/><circle cx="100" cy="100" r="70" opacity=".35" stroke-dasharray="3 5"/>
+        <path d="M100 10 L116 100 L100 190 L84 100Z" fill="rgba(194,65,12,.35)"/>
+        <path d="M10 100 L100 84 L190 100 L100 116Z" fill="rgba(232,176,74,.18)"/>
+        <circle cx="100" cy="100" r="8" fill="#E8B04A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- شركاء النجاح -->
+<section class="py-10" style="background:var(--secondary)">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <p class="text-[var(--accent)] text-sm font-bold mb-5">شركاء النجاح</p>
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+      <!-- استبدل كل مربع بشعار شريك: <img src="partner1.png" class="h-10 mx-auto"> -->
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 1</div>
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 2</div>
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 3</div>
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 4</div>
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 5</div>
+      <div class="h-16 rounded-lg border border-white/15 flex items-center justify-center text-white/40 text-sm">شريك 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- من نحن -->
+<section id="about" class="py-20" style="background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="sec-title mb-4">المغوار.. شريكك في التسوق الموثوق</h2>
+      <p class="text-[var(--muted)] leading-8 mb-6">المغوار: متجر إلكتروني يقدم منتجات مختارة بجودة عالية وتجربة شراء سهلة وموثوقة من الطلب وحتى الاستلام.</p>
+      <ul class="space-y-3 font-semibold">
+        <li class="flex gap-2"><span style="color:var(--primary)">✓</span> منتجات مختارة بعناية</li>
+        <li class="flex gap-2"><span style="color:var(--primary)">✓</span> طلب وتوصيل سريعان</li>
+        <li class="flex gap-2"><span style="color:var(--primary)">✓</span> دفع مرن وموثوق</li>
+        <li class="flex gap-2"><span style="color:var(--primary)">✓</span> متابعة مستمرة حتى الاستلام</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl p-10 text-center text-white" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-2))">
+      <img src="logo.png" alt="" class="h-28 mx-auto mb-4" onerror="this.style.display='none'">
+      <p class="text-3xl font-black" style="color:var(--accent)">المغوار</p>
+      <p class="text-white/70 mt-2">حلفا الجديدة</p>
+    </div>
+  </div>
+</section>
+
+<!-- الخدمات -->
+<section id="services" class="py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="sec-title">خدماتنا</h2><div class="bar"></div></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">🛍️</div><h3 class="font-bold text-lg mb-1">منتجات مختارة وعالية الجودة</h3><p class="text-sm text-[var(--muted)]">نختار كل منتج بعناية ليصلك بأفضل جودة.</p></div>
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">⚡</div><h3 class="font-bold text-lg mb-1">الطلب الإلكتروني السريع</h3><p class="text-sm text-[var(--muted)]">اطلب في دقائق بخطوات بسيطة.</p></div>
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">🚚</div><h3 class="font-bold text-lg mb-1">التوصيل السريع والآمن</h3><p class="text-sm text-[var(--muted)]">يصل طلبك في الوقت المحدد وبحالة سليمة.</p></div>
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">💳</div><h3 class="font-bold text-lg mb-1">خيارات دفع مرنة وموثوقة</h3><p class="text-sm text-[var(--muted)]">اختر طريقة الدفع التي تناسبك.</p></div>
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">🎧</div><h3 class="font-bold text-lg mb-1">خدمة عملاء ومتابعة مستمرة</h3><p class="text-sm text-[var(--muted)]">نتابع طلبك معك حتى الاستلام.</p></div>
+      <div class="card p-6"><div class="w-12 h-12 rounded-xl text-2xl flex items-center justify-center mb-4" style="background:var(--accent)">🔄</div><h3 class="font-bold text-lg mb-1">سياسة استبدال واسترجاع واضحة</h3><p class="text-sm text-[var(--muted)]">شروط معلنة وسهلة بلا مفاجآت.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- الإحصائيات -->
+<section id="stats" class="py-16 text-white" style="background:var(--secondary)">
+  <div class="max-w-4xl mx-auto px-4 grid sm:grid-cols-2 gap-5 text-center">
+    <!-- استبدل الأرقام والعناوين بإنجازاتك الفعلية -->
+    <div class="rounded-xl border border-white/15 p-8"><p class="text-3xl md:text-4xl font-black tracking-wider" style="color:var(--accent)" dir="ltr">0127238420</p><p class="text-white/70 mt-2">الرقم الأول</p></div>
+    <div class="rounded-xl border border-white/15 p-8"><p class="text-3xl md:text-4xl font-black tracking-wider" style="color:var(--accent)" dir="ltr">0902172348</p><p class="text-white/70 mt-2">الرقم الثاني</p></div>
+  </div>
+</section>
+
+<!-- الأعمال مع فلتر -->
+<section id="works" class="py-20" style="background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-8"><h2 class="sec-title">منتجاتنا</h2><div class="bar"></div></div>
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="filters">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="a">قسم 1</button>
+      <button class="chip" data-f="b">قسم 2</button>
+      <button class="chip" data-f="c">قسم 3</button>
+    </div>
+    <!-- استبدل كل مربع ملون بصورة: <img src="p1.jpg" class="h-44 w-full object-cover"> -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="work card overflow-hidden" data-c="a"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-2))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 1</span><h3 class="font-bold">منتج مختار 1</h3></div></div>
+      <div class="work card overflow-hidden" data-c="b"><div class="h-44" style="background:linear-gradient(135deg,var(--primary),var(--accent))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 2</span><h3 class="font-bold">منتج مختار 2</h3></div></div>
+      <div class="work card overflow-hidden" data-c="c"><div class="h-44" style="background:linear-gradient(135deg,var(--accent),var(--secondary-2))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 3</span><h3 class="font-bold">منتج مختار 3</h3></div></div>
+      <div class="work card overflow-hidden" data-c="a"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary-2),var(--primary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 1</span><h3 class="font-bold">منتج مختار 4</h3></div></div>
+      <div class="work card overflow-hidden" data-c="b"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary),var(--primary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 2</span><h3 class="font-bold">منتج مختار 5</h3></div></div>
+      <div class="work card overflow-hidden" data-c="c"><div class="h-44" style="background:linear-gradient(135deg,var(--primary-dark),var(--secondary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 3</span><h3 class="font-bold">منتج مختار 6</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- آراء العملاء -->
+<section id="reviews" class="py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12"><h2 class="sec-title">آراء عملائنا</h2><div class="bar"></div></div>
+    <!-- استبدل النصوص والأسماء بآراء عملائك الحقيقيين -->
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="card p-6"><p class="leading-8 text-[var(--muted)] mb-4">اكتب هنا رأي العميل الأول.</p><p class="font-bold">اسم العميل</p><p class="text-xs text-[var(--muted)]">حلفا الجديدة</p></div>
+      <div class="card p-6"><p class="leading-8 text-[var(--muted)] mb-4">اكتب هنا رأي العميل الثاني.</p><p class="font-bold">اسم العميل</p><p class="text-xs text-[var(--muted)]">حلفا الجديدة</p></div>
+      <div class="card p-6"><p class="leading-8 text-[var(--muted)] mb-4">اكتب هنا رأي العميل الثالث.</p><p class="font-bold">اسم العميل</p><p class="text-xs text-[var(--muted)]">حلفا الجديدة</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- التواصل -->
+<section id="contact" class="py-20 text-white" style="background:var(--secondary)">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-3xl font-black mb-4">تواصل معنا</h2>
+      <p class="text-white/70 mb-6">اكتب طلبك وسنرد عليك عبر واتساب مباشرة.</p>
+      <ul class="space-y-3 text-white/90">
+        <li>📞 <a href="tel:0127238420" dir="ltr" class="hover:text-[var(--accent)]">0127238420</a></li>
+        <li>✉️ <a href="mailto:ahmedtajaldeen60@gmail.com" class="hover:text-[var(--accent)]">ahmedtajaldeen60@gmail.com</a></li>
+        <li>📍 حلفا الجديدة</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl p-6" style="background:rgba(255,255,255,.06)">
+      <input id="fName" class="w-full mb-3 rounded-lg px-4 py-3 text-[var(--ink)]" placeholder="الاسم" aria-label="الاسم">
+      <textarea id="fMsg" rows="4" class="w-full mb-3 rounded-lg px-4 py-3 text-[var(--ink)]" placeholder="رسالتك أو طلبك" aria-label="رسالتك"></textarea>
+      <button id="send" class="btn btn-primary w-full justify-center">أرسل عبر واتساب</button>
+    </div>
+  </div>
+</section>
+
+<!-- الفوتر -->
+<footer class="py-8 text-white/70 text-sm" style="background:#0A1520">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+    <a href="#home" class="flex items-center gap-2 text-white font-black text-lg">
+      <img src="logo.png" alt="شعار المغوار" class="h-9 w-auto" onerror="this.style.display='none'"><span>المغوار</span>
+    </a>
+    <p>© 2026 المغوار. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script>
+const WA="249127238420";
+// قائمة الجوال
+const mm=document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick=()=>{mm.classList.toggle('hidden');mm.classList.toggle('flex')};
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{mm.classList.add('hidden');mm.classList.remove('flex')});
+// فلتر الأعمال
+document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.c!==b.dataset.f));
+});
+// نموذج واتساب
+document.getElementById('send').onclick=()=>{
+  const n=document.getElementById('fName').value.trim(),m=document.getElementById('fMsg').value.trim();
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent('مرحباً المغوار، أنا '+n+'\n'+m)}`,'_blank');
+};
+// تمييز الرابط النشط
+const links=document.querySelectorAll('.nav a');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
