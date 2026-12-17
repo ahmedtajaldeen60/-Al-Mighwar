@@ -234,6 +234,25 @@ document.getElementById('send').onclick=()=>{
 const links=document.querySelectorAll('.nav a');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script><script>
+(function(){
+var W="249127238420";
+var P=[
+{name:"شاحن Yosonda Y-G21 سريع 20 واط",cat:"إكسسوارات",price:"",image:"شاحن يوسيندا.jpg"},
+{name:"Coco Butter",cat:"عناية",price:"35 جنيه",image:"IMG-20261128-WA0016.jpg"}
+];
+var g=document.querySelector('#works .grid'),f=document.getElementById('filters');
+function r(c){
+g.innerHTML=P.filter(function(p){return c==='all'||p.cat===c}).map(function(p){
+var m=encodeURIComponent('أريد '+p.name+(p.price?' بسعر '+p.price:''));
+return '<div class="work card overflow-hidden"><img src="'+encodeURI(p.image)+'" alt="'+p.name+'" loading="lazy" class="h-52 w-full object-cover"><div class="p-4"><span class="text-xs" style="color:var(--primary)">'+p.cat+'</span><h3 class="font-bold">'+p.name+'</h3><p class="font-black mt-1" style="color:var(--primary)">'+(p.price||'اسأل عن السعر')+'</p><a href="https://wa.me/'+W+'?text='+m+'" target="_blank" class="btn btn-primary mt-3 text-sm !py-2">اطلب الآن</a></div></div>';
+}).join('');
+}
+var cats=['all'];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+f.innerHTML=cats.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-f="'+c+'">'+(c==='all'?'الكل':c)+'</button>'}).join('');
+f.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){f.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');r(b.dataset.f)}});
+r('all');
+})();
 </script>
 </body>
 </html>
