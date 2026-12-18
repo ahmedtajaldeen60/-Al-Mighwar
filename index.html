@@ -40,6 +40,7 @@ body{font-family:'Cairo',sans-serif;background:#fff;color:var(--ink)}
 .compass{animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.compass{animation:none}html{scroll-behavior:auto}}
+button,input,textarea{font-family:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -149,25 +150,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 </section>
 
-<!-- الأعمال مع فلتر -->
+<!-- المنتجات -->
 <section id="works" class="py-20" style="background:var(--bg)">
   <div class="max-w-6xl mx-auto px-4">
     <div class="text-center mb-8"><h2 class="sec-title">منتجاتنا</h2><div class="bar"></div></div>
-    <div class="flex flex-wrap justify-center gap-2 mb-10" id="filters">
-      <button class="chip on" data-f="all">الكل</button>
-      <button class="chip" data-f="a">قسم 1</button>
-      <button class="chip" data-f="b">قسم 2</button>
-      <button class="chip" data-f="c">قسم 3</button>
-    </div>
-    <!-- استبدل كل مربع ملون بصورة: <img src="p1.jpg" class="h-44 w-full object-cover"> -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="work card overflow-hidden" data-c="a"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-2))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 1</span><h3 class="font-bold">منتج مختار 1</h3></div></div>
-      <div class="work card overflow-hidden" data-c="b"><div class="h-44" style="background:linear-gradient(135deg,var(--primary),var(--accent))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 2</span><h3 class="font-bold">منتج مختار 2</h3></div></div>
-      <div class="work card overflow-hidden" data-c="c"><div class="h-44" style="background:linear-gradient(135deg,var(--accent),var(--secondary-2))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 3</span><h3 class="font-bold">منتج مختار 3</h3></div></div>
-      <div class="work card overflow-hidden" data-c="a"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary-2),var(--primary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 1</span><h3 class="font-bold">منتج مختار 4</h3></div></div>
-      <div class="work card overflow-hidden" data-c="b"><div class="h-44" style="background:linear-gradient(135deg,var(--secondary),var(--primary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 2</span><h3 class="font-bold">منتج مختار 5</h3></div></div>
-      <div class="work card overflow-hidden" data-c="c"><div class="h-44" style="background:linear-gradient(135deg,var(--primary-dark),var(--secondary))"></div><div class="p-4"><span class="text-xs" style="color:var(--primary)">قسم 3</span><h3 class="font-bold">منتج مختار 6</h3></div></div>
-    </div>
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="filters"></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="productGrid"></div>
   </div>
 </section>
 
@@ -220,11 +208,28 @@ const WA="249127238420";
 const mm=document.getElementById('mobileMenu');
 document.getElementById('menuBtn').onclick=()=>{mm.classList.toggle('hidden');mm.classList.toggle('flex')};
 mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{mm.classList.add('hidden');mm.classList.remove('flex')});
-// فلتر الأعمال
-document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.c!==b.dataset.f));
-});
+// ============================================================
+//  قائمة المنتجات: للتعديل غيّر السعر أو الاسم هنا فقط
+//  image: اسم الصورة المرفوعة في المستودع  |  price: السعر (اتركه "" ليظهر "اسأل عن السعر")
+//  لإضافة منتج: انسخ سطراً كاملاً بين { } والصقه بعده مع فاصلة
+// ============================================================
+const PRODUCTS = [
+  { name:"شاحن Yosonda Y-G21 سريع 20 واط", cat:"إكسسوارات", price:"120,000 جنيه", image:"شاحن يوسيندا.jpg" },
+  { name:"Coco Butter", cat:"عناية", price:"35 جنيه", image:"IMG-20261128-WA0016.jpg" },
+  // { name:"اسم المنتج", cat:"القسم", price:"5,000 جنيه", image:"p2.jpg" },
+];
+const grid=document.getElementById('productGrid'),fil=document.getElementById('filters');
+function render(cat){
+  grid.innerHTML=PRODUCTS.filter(p=>cat==='all'||p.cat===cat).map(p=>{
+    const price=p.price?p.price:'اسأل عن السعر';
+    const msg=encodeURIComponent('أريد '+p.name+(p.price?' بسعر '+p.price:''));
+    return `<div class="work card overflow-hidden"><img src="${encodeURI(p.image)}" alt="${p.name}" loading="lazy" class="h-52 w-full object-contain" style="background:#f3ece0" onerror="this.style.background='#eadfce';this.removeAttribute('src')"><div class="p-4"><span class="text-xs" style="color:var(--primary)">${p.cat}</span><h3 class="font-bold">${p.name}</h3><p class="font-black mt-1" style="color:var(--primary)">${price}</p><a href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" class="btn btn-primary mt-3 text-sm !py-2">اطلب الآن</a></div></div>`;
+  }).join('');
+}
+const cats=['all',...new Set(PRODUCTS.map(p=>p.cat))];
+fil.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${c}">${c==='all'?'الكل':c}</button>`).join('');
+fil.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fil.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
+render('all');
 // نموذج واتساب
 document.getElementById('send').onclick=()=>{
   const n=document.getElementById('fName').value.trim(),m=document.getElementById('fMsg').value.trim();
@@ -234,25 +239,6 @@ document.getElementById('send').onclick=()=>{
 const links=document.querySelectorAll('.nav a');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
-</script><script>
-(function(){
-var W="249127238420";
-var P=[
-{name:"شاحن Yosonda Y-G21 سريع 20 واط",cat:"إكسسوارات",price:"120,000 جنيه",image:"شاحن يوسيندا.jpg"},
-{name:"Coco Butter",cat:"عناية",price:"35 جنيه",image:"IMG-20261128-WA0016.jpg"}
-];
-var g=document.querySelector('#works .grid'),f=document.getElementById('filters');
-function r(c){
-g.innerHTML=P.filter(function(p){return c==='all'||p.cat===c}).map(function(p){
-var m=encodeURIComponent('أريد '+p.name+(p.price?' بسعر '+p.price:''));
-return '<div class="work card overflow-hidden"><img src="'+encodeURI(p.image)+'" alt="'+p.name+'" loading="lazy" class="h-52 w-full object-cover"><div class="p-4"><span class="text-xs" style="color:var(--primary)">'+p.cat+'</span><h3 class="font-bold">'+p.name+'</h3><p class="font-black mt-1" style="color:var(--primary)">'+(p.price||'اسأل عن السعر')+'</p><a href="https://wa.me/'+W+'?text='+m+'" target="_blank" class="btn btn-primary mt-3 text-sm !py-2">اطلب الآن</a></div></div>';
-}).join('');
-}
-var cats=['all'];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
-f.innerHTML=cats.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-f="'+c+'">'+(c==='all'?'الكل':c)+'</button>'}).join('');
-f.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){f.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');r(b.dataset.f)}});
-r('all');
-})();
 </script>
 </body>
 </html>
